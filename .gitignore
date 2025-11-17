@@ -1,43 +1,57 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+# =================================================================
+#  .gitignore cho Server Minecraft Modded (DawnCraft)
+# =================================================================
 
-# dependencies
-node_modules/
+# --- Dữ liệu Thế giới (World Data) & Dữ liệu Người chơi ---
+# QUAN TRỌNG NHẤT: KHÔNG BAO GIỜ đẩy những thư mục này lên GitHub!
+# Chúng quá lớn, thay đổi liên tục và sẽ làm hỏng kho chứa của bạn.
+# Hãy backup chúng bằng công cụ khác như Rclone.
 
-# Expo
-.expo/
-dist/
-web-build/
-expo-env.d.ts
+world_nether/
+world_the_end/
+advancements/
+stats/
+session.lock
+*.dat
+*.dat_old
+# --- Logs và Báo cáo lỗi ---
+# Các file này được tạo ra liên tục và không cần thiết phải lưu trữ.
+logs/
+crash-reports/
+debug/
 
-# Native
-.kotlin/
-*.orig.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
+# --- File nhị phân (Binaries) và Thư viện của Server ---
+# Những file này được tự động tải về bởi Forge, không phải là cấu hình của bạn.
+# Việc đẩy chúng lên sẽ làm kho chứa nặng một cách vô ích.
+*.jar
+libraries/
+versions/
+user_jvm_args.txt
+run.bat
+run.sh
+installer.sh
 
-# Metro
-.metro-health-check*
+# --- Các file do Server tự tạo ---
+# Các file này lưu trạng thái tạm thời của server, không phải cấu hình.
 
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
+banned-ips.json
+banned-players.json
+ops.json
+whitelist.json
 
-# macOS
+# --- Thư mục Backup ---
+# Không lưu trữ backup của backup. Git là để quản lý thay đổi, không phải lưu file zip.
+backups/
+zips/
+
+# --- File hệ thống và file của các IDE ---
+# Dành riêng cho hệ điều hành hoặc trình soạn thảo code.
 .DS_Store
-*.pem
+.vscode/
+.idea/
+*.iml
 
-# local env files
-.env*.local
-
-# typescript
-*.tsbuildinfo
-
-app-example
-
-# generated native folders
-/ios
-/android
+# --- Thông tin nhạy cảm (Tùy chọn) ---
+# File server.properties có thể chứa IP của bạn.
+# Cách tốt nhất là bỏ qua file gốc và tạo một file mẫu (template).
+server.properties
